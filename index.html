@@ -1,0 +1,35 @@
+# valentine-game
+Fun Valentine game with moving buttons, secret messages, and cute surprises 💖
+<!DOCTYPE html>
+<html>
+<head>
+<title>Valentine Game 💖</title>
+<style>
+body { text-align:center; font-family:Arial; background-color:pink; height:100vh; margin:0; overflow:hidden; }
+button { padding:10px 20px; font-size:18px; margin:10px; position:relative; }
+#message { font-size:20px; margin-top:20px; color:darkred; }
+</style>
+</head>
+<body>
+
+<h1>Will you be my Valentine? 💘</h1>
+<button onclick="yes()">Yes 💖</button>
+<button id="noBtn" onmouseover="move()">No 😭</button>
+<button onclick="surprise()">Secret button 🤫</button>
+<p id="message"></p>
+
+<script>
+function yes(){ alert("Yaaay 💕 I love you!"); }
+function move(){
+  var x=Math.random()*(window.innerWidth-100);
+  var y=Math.random()*(window.innerHeight-50);
+  var btn=document.getElementById("noBtn");
+  btn.style.position="absolute";
+  btn.style.left=x+"px";
+  btn.style.top=y+"px";
+}
+function surprise(){ document.getElementById("message").innerHTML="You found the secret! 🎉💖"; }
+</script>
+
+</body>
+</html>
